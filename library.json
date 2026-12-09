@@ -1,0 +1,19 @@
+{
+    "name": "IntegralDriveLink",
+    "version": "0.1.0",
+    "description": "Hardware-independent internal communication link for Integral Motions motor drives.",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/IntegralMotions/IntegralDriveLink.git"
+    },
+    "authors": [
+        {
+            "name": "Integral Motions",
+            "maintainer": true
+        }
+    ],
+    "build": {
+        "includeDir": "include",
+        "srcDir": "src"
+    }
+}
