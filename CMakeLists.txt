@@ -13,6 +13,7 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
 endif()
 
 option(INTEGRALDRIVELINK_BUILD_TESTS "Build IntegralDriveLink host tests" ${INTEGRALDRIVELINK_IS_TOP_LEVEL})
+option(INTEGRALDRIVELINK_BUILD_INTEGRATION_TESTS "Build IntegralDriveLink host Gherkin integration tests" OFF)
 option(INTEGRAL_BUILD_DEPENDENCY_TESTS "Build tests for IntegralMotions dependencies" OFF)
 
 include(FetchContent)
@@ -46,6 +47,10 @@ target_include_directories(IntegralDriveLink PUBLIC
 target_compile_features(IntegralDriveLink PUBLIC cxx_std_20)
 target_link_libraries(IntegralDriveLink PRIVATE IntegralCoreUtilities::IntegralCoreUtilities)
 
+if(INTEGRALDRIVELINK_BUILD_TESTS OR INTEGRALDRIVELINK_BUILD_INTEGRATION_TESTS)
+    enable_testing()
+endif()
+
 if(INTEGRALDRIVELINK_BUILD_TESTS)
     find_package(GTest 1.14 QUIET)
     if(NOT TARGET GTest::gtest_main)
@@ -61,7 +66,6 @@ if(INTEGRALDRIVELINK_BUILD_TESTS)
         FetchContent_MakeAvailable(googletest)
     endif()
 
-    enable_testing()
     file(GLOB_RECURSE INTEGRALDRIVELINK_TEST_SOURCES CONFIGURE_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/unit/*.cpp
     )
@@ -72,4 +76,11 @@ if(INTEGRALDRIVELINK_BUILD_TESTS)
     )
     include(GoogleTest)
     gtest_discover_tests(IntegralDriveLinkTests PROPERTIES LABELS IntegralDriveLink)
+endif()
+
+if(INTEGRALDRIVELINK_BUILD_INTEGRATION_TESTS)
+    if(CMAKE_CROSSCOMPILING)
+        message(FATAL_ERROR "IntegralDriveLink integration tests require a native host build")
+    endif()
+    add_subdirectory(tests/integration)
 endif()

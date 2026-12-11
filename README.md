@@ -20,7 +20,8 @@ See the [v0.1 roadmap](ROADMAP.md) for milestones and their completion criteria.
 
 - `include/IntegralDriveLink/`: Public C++ headers.
 - `src/`: Library implementation.
-- `tests/`: Host-side GoogleTest tests.
+- `tests/unit/`: Host-side GoogleTest unit tests.
+- `tests/integration/`: Host-side Gherkin scenarios and native C++ step definitions.
 - `.github/workflows/`: Shared Integral Motions C++ CI.
 
 Board-specific SPI, DMA, GPIO, watchdog and motor-control integration belong in the respective firmware projects in [MotorDriver](https://github.com/IntegralMotions/MotorDriver), not in this library. The codec uses [IntegralCoreUtilities](https://github.com/IntegralMotions/IntegralCoreUtilities) v0.3.1 for binary encoding.
@@ -47,7 +48,23 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-To build without host tests or downloading GoogleTest:
+To run the optional integration suite without building or downloading GoogleTest:
+
+```sh
+make test-integration
+```
+
+Or use CMake directly:
+
+```sh
+cmake -S . -B build-integration -DINTEGRALDRIVELINK_BUILD_TESTS=OFF -DINTEGRALDRIVELINK_BUILD_INTEGRATION_TESTS=ON
+cmake --build build-integration --target IntegralDriveLinkIntegrationTests --parallel
+ctest --test-dir build-integration -L integration -V
+```
+
+CMake fetches the pinned CWT-Cucumber runner only when integration tests are enabled. Currently only the runner smoke scenario executes; the bootstrap scenarios are drafts for review.
+
+To build without either host test suite:
 
 ```sh
 cmake -S . -B build -DINTEGRALDRIVELINK_BUILD_TESTS=OFF
