@@ -14,4 +14,5 @@ permissions:
 jobs:
   ci:
     uses: IntegralMotions/CppTooling/.github/workflows/cpp-ci.yml@v0.1.8
-    secrets: inherit
+    secrets:
+      DEPENDENCY_TOKEN: ${{ secrets.DEPENDENCY_TOKEN }}

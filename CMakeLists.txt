@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.24)
 
 project(IntegralDriveLink VERSION 0.1.0 LANGUAGES CXX)
 
@@ -15,6 +15,16 @@ endif()
 option(INTEGRALDRIVELINK_BUILD_TESTS "Build IntegralDriveLink host tests" ${INTEGRALDRIVELINK_IS_TOP_LEVEL})
 option(INTEGRAL_BUILD_DEPENDENCY_TESTS "Build tests for IntegralMotions dependencies" OFF)
 
+include(FetchContent)
+if(NOT TARGET IntegralCoreUtilities::IntegralCoreUtilities)
+    FetchContent_Declare(
+        IntegralCoreUtilities
+        GIT_REPOSITORY https://github.com/IntegralMotions/IntegralCoreUtilities.git
+        GIT_TAG v0.3.1
+    )
+    FetchContent_MakeAvailable(IntegralCoreUtilities)
+endif()
+
 file(GLOB_RECURSE INTEGRALDRIVELINK_SOURCES CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cc
@@ -26,13 +36,6 @@ file(GLOB_RECURSE INTEGRALDRIVELINK_HEADERS CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp
 )
 
-# Keep the empty scaffold buildable until the first implementation is added.
-if(NOT INTEGRALDRIVELINK_SOURCES)
-    set(_empty_source "${CMAKE_CURRENT_BINARY_DIR}/integraldrivelink_empty.cpp")
-    file(WRITE "${_empty_source}" "// Empty library scaffold.\n")
-    list(APPEND INTEGRALDRIVELINK_SOURCES "${_empty_source}")
-endif()
-
 add_library(IntegralDriveLink STATIC ${INTEGRALDRIVELINK_SOURCES} ${INTEGRALDRIVELINK_HEADERS})
 add_library(IntegralDriveLink::IntegralDriveLink ALIAS IntegralDriveLink)
 
@@ -41,11 +44,11 @@ target_include_directories(IntegralDriveLink PUBLIC
     $<INSTALL_INTERFACE:include>
 )
 target_compile_features(IntegralDriveLink PUBLIC cxx_std_20)
+target_link_libraries(IntegralDriveLink PRIVATE IntegralCoreUtilities::IntegralCoreUtilities)
 
 if(INTEGRALDRIVELINK_BUILD_TESTS)
     find_package(GTest 1.14 QUIET)
     if(NOT TARGET GTest::gtest_main)
-        include(FetchContent)
         FetchContent_Declare(
             googletest
             URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
@@ -60,7 +63,7 @@ if(INTEGRALDRIVELINK_BUILD_TESTS)
 
     enable_testing()
     file(GLOB_RECURSE INTEGRALDRIVELINK_TEST_SOURCES CONFIGURE_DEPENDS
-        ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/unit/*.cpp
     )
     add_executable(IntegralDriveLinkTests ${INTEGRALDRIVELINK_TEST_SOURCES})
     target_link_libraries(IntegralDriveLinkTests PRIVATE

@@ -12,7 +12,9 @@ The Outline specification is the source of truth for protocol behavior and wire 
 
 ## Status
 
-Initial repository scaffold. No protocol messages, scheduling, reliability, transfers or hardware integration are implemented yet.
+The `NOP` and four bootstrap message codecs and SPI transaction framing are implemented. Each frame appends a little-endian CRC16 from IntegralCoreUtilities after its message slots. Negotiation, scheduling, reliability, transfers, and hardware integration are not implemented yet.
+
+See the [v0.1 roadmap](ROADMAP.md) for milestones and their completion criteria.
 
 ## Structure
 
@@ -21,12 +23,12 @@ Initial repository scaffold. No protocol messages, scheduling, reliability, tran
 - `tests/`: Host-side GoogleTest tests.
 - `.github/workflows/`: Shared Integral Motions C++ CI.
 
-Board-specific SPI, DMA, GPIO, watchdog and motor-control integration belong in the respective firmware projects in [MotorDriver](https://github.com/IntegralMotions/MotorDriver), not in this library. Reuse [IntegralCommunication](https://github.com/IntegralMotions/IntegralCommunication) and [IntegralCoreUtilities](https://github.com/IntegralMotions/IntegralCoreUtilities) when their functionality is required. Add pinned dependencies when implementation starts.
+Board-specific SPI, DMA, GPIO, watchdog and motor-control integration belong in the respective firmware projects in [MotorDriver](https://github.com/IntegralMotions/MotorDriver), not in this library. The codec uses [IntegralCoreUtilities](https://github.com/IntegralMotions/IntegralCoreUtilities) v0.3.1 for binary encoding.
 
 ## Requirements
 
 - C++20 compiler
-- CMake 3.16 or newer
+- CMake 3.24 or newer
 - Make (optional)
 - GoogleTest for host tests (an installed package is used when available; otherwise CMake fetches v1.14.0)
 
@@ -58,4 +60,4 @@ Consumers can use FetchContent and link against `IntegralDriveLink::IntegralDriv
 
 ## CI and tooling
 
-CI uses the shared [CppTooling](https://github.com/IntegralMotions/CppTooling) workflow. The organization must allow the reusable workflow to be called from this repository. Private dependency access may require the existing `DEPENDENCY_TOKEN` secret once those dependencies are added.
+CI uses the shared [CppTooling](https://github.com/IntegralMotions/CppTooling) workflow. Make the `DEPENDENCY_TOKEN` Actions secret available to IntegralDriveLink, either as a repository secret or by including IntegralDriveLink in the organization secret's repository access list. The token needs read access to `IntegralMotions/IntegralCoreUtilities` (`Contents: read`). Without it, the workflow falls back to `GITHUB_TOKEN`, which only has access to IntegralDriveLink.

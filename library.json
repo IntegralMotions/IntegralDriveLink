@@ -12,6 +12,9 @@
             "maintainer": true
         }
     ],
+    "dependencies": {
+        "Integral Motions Core Utilities": "https://github.com/IntegralMotions/IntegralCoreUtilities.git#v0.3.1"
+    },
     "build": {
         "includeDir": "include",
         "srcDir": "src"
