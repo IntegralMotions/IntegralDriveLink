@@ -2,13 +2,14 @@
 
 #include <IntegralDriveLink/Messages/MessageView.h>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <span>
 
 namespace IntegralMotions::DriveLink {
 
     /** @brief Outcome of encoding or validating one SPI direction. */
-    enum class TransactionStatus {
+    enum class TransactionStatus : uint8_t {
         Ok,
         InvalidSlotCount,
         InvalidLength,
