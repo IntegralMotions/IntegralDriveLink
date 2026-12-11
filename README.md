@@ -12,7 +12,9 @@ The Outline specification is the source of truth for protocol behavior and wire 
 
 ## Status
 
-Initial repository scaffold. No protocol messages, scheduling, reliability, transfers or hardware integration are implemented yet.
+The `NOP` and four bootstrap message codecs are implemented. Transaction framing, negotiation, scheduling, reliability, transfers, and hardware integration are not implemented yet.
+
+See the [v0.1 roadmap](ROADMAP.md) for milestones and their completion criteria.
 
 ## Structure
 
@@ -21,12 +23,12 @@ Initial repository scaffold. No protocol messages, scheduling, reliability, tran
 - `tests/`: Host-side GoogleTest tests.
 - `.github/workflows/`: Shared Integral Motions C++ CI.
 
-Board-specific SPI, DMA, GPIO, watchdog and motor-control integration belong in the respective firmware projects in [MotorDriver](https://github.com/IntegralMotions/MotorDriver), not in this library. Reuse [IntegralCommunication](https://github.com/IntegralMotions/IntegralCommunication) and [IntegralCoreUtilities](https://github.com/IntegralMotions/IntegralCoreUtilities) when their functionality is required. Add pinned dependencies when implementation starts.
+Board-specific SPI, DMA, GPIO, watchdog and motor-control integration belong in the respective firmware projects in [MotorDriver](https://github.com/IntegralMotions/MotorDriver), not in this library. The codec uses [IntegralCoreUtilities](https://github.com/IntegralMotions/IntegralCoreUtilities) v0.3.1 for binary encoding.
 
 ## Requirements
 
 - C++20 compiler
-- CMake 3.16 or newer
+- CMake 3.24 or newer
 - Make (optional)
 - GoogleTest for host tests (an installed package is used when available; otherwise CMake fetches v1.14.0)
 
