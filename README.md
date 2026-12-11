@@ -60,4 +60,4 @@ Consumers can use FetchContent and link against `IntegralDriveLink::IntegralDriv
 
 ## CI and tooling
 
-CI uses the shared [CppTooling](https://github.com/IntegralMotions/CppTooling) workflow. The organization must allow the reusable workflow to be called from this repository. Private dependency access may require the existing `DEPENDENCY_TOKEN` secret once those dependencies are added.
+CI uses the shared [CppTooling](https://github.com/IntegralMotions/CppTooling) workflow. Make the `DEPENDENCY_TOKEN` Actions secret available to IntegralDriveLink, either as a repository secret or by including IntegralDriveLink in the organization secret's repository access list. The token needs read access to `IntegralMotions/IntegralCoreUtilities` (`Contents: read`). Without it, the workflow falls back to `GITHUB_TOKEN`, which only has access to IntegralDriveLink.
