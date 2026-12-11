@@ -12,7 +12,7 @@ The Outline specification is the source of truth for protocol behavior and wire 
 
 ## Status
 
-The `NOP` and four bootstrap message codecs are implemented. Transaction framing, negotiation, scheduling, reliability, transfers, and hardware integration are not implemented yet.
+The `NOP` and four bootstrap message codecs and SPI transaction framing are implemented. Each frame appends a little-endian CRC16 from IntegralCoreUtilities after its message slots. Negotiation, scheduling, reliability, transfers, and hardware integration are not implemented yet.
 
 See the [v0.1 roadmap](ROADMAP.md) for milestones and their completion criteria.
 
